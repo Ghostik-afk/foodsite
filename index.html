@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вилка & Код — Рецепты от Марии Светловой</title>
+  <meta name="description" content="Личный сайт фуд-блогера Марии Светловой. Рецепты, которые хочется повторить.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🍽</span>
+        <span>Вилка & Код</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">Главная</a>
+        <a href="catalog.html" class="nav-link">Каталог</a>
+        <a href="about.html" class="nav-link">О блогере</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Переключить тему">🌙</button>
+        <a href="favorites.html" class="favorites-btn" aria-label="Избранное">
+          ❤️
+          <span class="favorites-badge">0</span>
+        </a>
+        <button class="mobile-menu-btn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-header">
+      <span class="logo">
+        <span class="logo-icon">🍽</span>
+        <span>Вилка & Код</span>
+      </span>
+      <button class="mobile-nav-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Главная</a>
+      <a href="catalog.html" class="mobile-nav-link">Каталог</a>
+      <a href="about.html" class="mobile-nav-link">О блогере</a>
+      <a href="favorites.html" class="mobile-nav-link">❤️ Избранное</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Еда, которую хочется повторить</h1>
+        <p class="hero-subtitle">Рецепты от фуд-блогера Марии Светловой. Без лишней воды — только вкусная еда.</p>
+        <a href="catalog.html" class="hero-cta">Смотреть рецепты →</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Categories -->
+      <section class="section">
+        <h2 class="section-title">Категории</h2>
+        <div class="categories-scroll" id="categories">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Recipe of Day -->
+      <section class="section" id="recipe-of-day-section">
+        <!-- Rendered by JS -->
+      </section>
+
+      <!-- Latest Recipes -->
+      <section class="section">
+        <h2 class="section-title">Последние рецепты</h2>
+        <div class="recipes-grid" id="latest-recipes">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 Вилка & Код · Рецепты от Марии Светловой</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    (async function() {
+      const recipes = await DATA.load();
+
+      // Categories
+      document.getElementById('categories').innerHTML = renderCategories();
+
+      // Recipe of Day
+      const mostViewed = DATA.getMostViewed();
+      document.getElementById('recipe-of-day-section').innerHTML = `
+        <h2 class="section-title">🔥 Рецепт дня</h2>
+        ${renderRecipeOfDay(mostViewed)}
+      `;
+
+      // Latest recipes
+      const latest = DATA.getLatest(6);
+      document.getElementById('latest-recipes').innerHTML = latest.map(r => renderCard(r)).join('');
+      initScrollAnimations();
+
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === 'index.html');
+      });
+    })();
+  </script>
+</body>
+</html>

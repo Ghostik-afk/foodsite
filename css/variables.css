@@ -1,0 +1,55 @@
+:root {
+  /* Colors - Light Theme */
+  --bg-primary: #FDF6EC;
+  --bg-secondary: #F5EBD8;
+  --bg-card: #FFFFFF;
+  --color-primary: #C4622D;
+  --color-primary-hover: #A8511F;
+  --color-secondary: #5C6B30;
+  --color-accent: #E8A838;
+  --text-primary: #2C1810;
+  --text-secondary: #4A3728;
+  --text-muted: #7A6352;
+  --border-color: #E0D0BC;
+  --shadow: 0 4px 20px rgba(44, 24, 16, 0.10);
+  --shadow-hover: 0 8px 30px rgba(44, 24, 16, 0.18);
+  --heart-color: #E84C5A;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Nunito', 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* Dark Theme */
+:root.dark {
+  --bg-primary: #1A1512;
+  --bg-secondary: #241E19;
+  --bg-card: #2E2520;
+  --color-primary: #E07A3D;
+  --color-primary-hover: #F08A4D;
+  --color-secondary: #7A9B40;
+  --color-accent: #F0B850;
+  --text-primary: #F5EBD8;
+  --text-secondary: #D4C4B0;
+  --text-muted: #A89080;
+  --border-color: #3D3328;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.50);
+}

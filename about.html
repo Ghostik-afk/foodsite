@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О блогере — Вилка & Код</title>
+  <meta name="description" content="Мария Светлова — автор сайта Вилка & Код">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🍽</span>
+        <span>Вилка & Код</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalog.html" class="nav-link">Каталог</a>
+        <a href="about.html" class="nav-link active">О блогере</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Переключить тему">🌙</button>
+        <a href="favorites.html" class="favorites-btn" aria-label="Избранное">
+          ❤️
+          <span class="favorites-badge">0</span>
+        </a>
+        <button class="mobile-menu-btn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-header">
+      <span class="logo">
+        <span class="logo-icon">🍽</span>
+        <span>Вилка & Код</span>
+      </span>
+      <button class="mobile-nav-close">✕</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Главная</a>
+      <a href="catalog.html" class="mobile-nav-link">Каталог</a>
+      <a href="about.html" class="mobile-nav-link">О блогере</a>
+      <a href="favorites.html" class="mobile-nav-link">❤️ Избранное</a>
+    </div>
+  </nav>
+
+  <main class="about-page">
+    <div class="about-avatar">
+      <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=400" alt="Мария Светлова">
+    </div>
+
+    <h1 class="about-title">Мария Светлова</h1>
+
+    <p class="about-text">
+      Всем привет! Меня зовут Мария, я шеф-повар и автор кулинарного блога «Вилка & Код». Родилась в Воронеже, а теперь живу и творю на собственной кухне в Москве. Мне 32 года, и всю жизнь я одержима едой — не той, что в ресторанах, а той, что рождается на домашней кухне.
+    </p>
+
+    <p class="about-text">
+      Моя философия проста: хороший рецепт должен быть понятным, честным и вкусным. Никаких сложных техник ради сложности, никаких экзотических ингредиентов, которые не найти в обычном магазине. Я готовлю для себя, для семьи, для друзей — и все рецепты сначала проходят испытание за моим обеденным столом.
+    </p>
+
+    <p class="about-text">
+      На этом сайте вы найдёте то, что я готовлю чаще всего: проверенные рецепты, без лишней воды. Каждое блюдо здесь — результат десятков проб, ошибок и переделок. Приходите, пробуйте, делитесь результатами. Приятного аппетита!
+    </p>
+
+    <div class="about-social">
+      <a href="#" class="social-link" target="_blank" rel="noopener">
+        📸 Instagram
+      </a>
+      <a href="#" class="social-link" target="_blank" rel="noopener">
+        ✈️ Telegram
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 Вилка & Код · Рецепты от Марии Светловой</p>
+    </div>
+  </footer>
+
+  <script src="js/favorites.js"></script>
+</body>
+</html>
